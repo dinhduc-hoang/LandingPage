@@ -1,12 +1,15 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
 
 @theme {
-  --animate-fade-in: fade-in 1s ease-out forwards;
-  --animate-fade-in-up: fade-in-up 1s ease-out forwards;
-  --animate-slide-up-delay: slide-up 1s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards;
-  --animate-slide-up: slide-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fade-in 0.68s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-slide-up-delay: slide-up 0.74s cubic-bezier(0.25, 1, 0.5, 1) 0.12s forwards;
+  --animate-slide-up: slide-up 0.68s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  --animate-pulse-slow: pulse 4.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float-soft: float-soft 8.5s ease-in-out infinite;
+  --animate-scale-in: scale-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-pan-gradient: pan-gradient 16s linear infinite;
   
   --font-sans: "Inter", "system-ui", "sans-serif";
   --color-neab-primary: #006d43;
@@ -20,12 +23,24 @@
     100% { opacity: 1; }
   }
   @keyframes fade-in-up {
-    0% { opacity: 0; transform: translateY(20px); }
+    0% { opacity: 0; transform: translateY(12px); }
     100% { opacity: 1; transform: translateY(0); }
   }
   @keyframes slide-up {
-    0% { opacity: 0; transform: translateY(40px); }
+    0% { opacity: 0; transform: translateY(18px); }
     100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes scale-in {
+    0% { opacity: 0; transform: scale(0.985); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pan-gradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
   }
 }
 

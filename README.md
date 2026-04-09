@@ -1,16 +1,63 @@
-# React + Vite
+# Khoa Nông nghiệp Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website React + Vite được tách thành 5 trang độc lập theo cấu trúc dễ bảo trì.
 
-Currently, two official plugins are available:
+## Routes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `/` - Trang chủ
+- `/gioi-thieu` - Giới thiệu
+- `/hoat-dong-tin-tuc` - Hoạt động & Tin tức
+- `/thanh-vien` - Thành viên
+- `/thu-vien` - Thư viện
 
-## React Compiler
+## Cấu trúc thư mục
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+	components/
+		home/
+			CompetenciesSection.jsx
+			GalleryPreviewSection.jsx
+			HeroSection.jsx
+			ManifestoSection.jsx
+			NewsPreviewSection.jsx
+			PartnersSection.jsx
+			StatsSection.jsx
+		layout/
+			PageShell.jsx
+			SiteFooter.jsx
+			SiteHeader.jsx
+	data/
+		siteContent.js
+	pages/
+		AboutPage.jsx
+		ActivitiesNewsPage.jsx
+		GalleryPage.jsx
+		HomePage.jsx
+		MembersPage.jsx
+	App.jsx
+	index.css
+	main.jsx
+```
 
-## Expanding the ESLint configuration
+## Nguyên tắc tổ chức code
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Dữ liệu hiển thị tập trung trong `src/data/siteContent.js` để chỉnh nhanh nội dung.
+- Mỗi route là một page riêng trong `src/pages`.
+- Layout dùng chung (header/footer/shell) nằm trong `src/components/layout`.
+- Section riêng của Trang chủ nằm trong `src/components/home`.
+
+## Chạy dự án
+
+Với workspace mở qua `\\wsl.localhost`, nên chạy npm trong WSL:
+
+```bash
+wsl -d Ubuntu -- bash -lc "cd /var/www/html/LandingPage ; npm install"
+wsl -d Ubuntu -- bash -lc "cd /var/www/html/LandingPage ; npm run dev"
+```
+
+## Build production
+
+```bash
+wsl -d Ubuntu -- bash -lc "cd /var/www/html/LandingPage ; npm run build"
+```
